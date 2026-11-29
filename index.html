@@ -867,29 +867,49 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
       pts.push([pts[pts.length - 1][0], endY]);
       return [{ pts: [trunk[0], ...pts], rin: 360, rout: 420 }];
     }
-    blocks.forEach(b => {
-      const M = docRect(b.querySelector('.device, .about-media')), X = docRect(b.querySelector('.project-body, .about-copy')), B = docRect(b);
-      const side = Math.sign(M.cx - X.cx), gut = side < 0 ? (M.r + X.l) / 2 : (X.r + M.l) / 2;
-      trunk.push([gut - side * X.w * .12, B.t + B.h * .08], [M.cx - side * M.w * .12, M.cy], [M.cx + side * M.w * .1, Math.max(B.b, M.b) + 70]);
+    // Clean directions: the ribbon only runs straight down in a page margin or in the gutter between a picture and
+    // its text, and only changes sides in the empty gaps between blocks. Every point lies lower than the one before,
+    // so the ribbon always flows downward and never loops back on itself.
+    trunk[1] = [mR, Hd.cy];
+    const gutOf = b => { const M = docRect(b.querySelector('.device, .about-media')), X = docRect(b.querySelector('.project-body, .about-copy'));
+      return { M, X, B: docRect(b), gut: M.cx < X.cx ? (M.r + X.l) / 2 : (X.r + M.l) / 2 }; };
+    const G = blocks.map(gutOf);
+    const pr = q('#biz-kimiz .principles'), P = pr ? docRect(pr) : null;
+    G.forEach((g, k) => {
+      const nx = G[k + 1], about = k === G.length - 1;
+      trunk.push([g.gut, g.B.t + 30], [g.gut, g.B.cy]);
+      if (about && P && P.t > g.M.b - 10) {                 // the principles row spans the full width: step out to the margin below the picture
+        const side = g.M.cx < g.X.cx ? mL : mR;
+        trunk.push([g.gut, Math.min(g.M.b, P.t - 40)], [side, P.t + 10], [side, P.b]);
+      } else {
+        trunk.push([g.gut, g.B.b - 30]);
+        if (nx) trunk.push([(g.gut + nx.gut) / 2, (g.B.b + nx.B.t) / 2]);
+      }
     });
-    const cf = q('#cerceve'), cfh = q('#cerceve .section-head'), fr = q('#cerceve .frame'), du = q('#durum'), duh = q('#durum .section-head h2'), st = q('#durum .steps'), yh = q('#yayinlar .section-head'), pubs = q('#yayinlar .pubs');
+    const cf = q('#cerceve'), cfh = q('#cerceve .section-head'), fr = q('#cerceve .frame'), du = q('#durum'), duh = q('#durum .section-head'), st = q('#durum .steps'), dis = q('#durum .disclaimer'), yh = q('#yayinlar .section-head'), pubs = q('#yayinlar .pubs');
     const paths = [];
     if (cf && cfh && fr && du && duh) {
-      const C = docRect(cf), CH = docRect(cfh), F = docRect(fr), D = docRect(du), DH = docRect(duh);
-      // The ribbon's two sheets part at the split (one per side) and meet again at the merge. Both junctions are
-      // approached and left vertically, with shared tangents, so the sheets run on without a seam.
-      const last = trunk[trunk.length - 1], split = [last[0], Math.max(last[1] + 120, C.t + 10)];
-      const preS = [split[0], split[1] - 150], postS = [split[0], split[1] + 150];
+      const C = docRect(cf), CH = docRect(cfh), F = docRect(fr), DH = docRect(duh);
+      // Split in the gap above "Bilimsel çerçeve", on the side the ribbon arrives from: one sheet carries straight on
+      // down that margin, the other peels off across the gap to the far margin, like a Y.
+      const last = trunk[trunk.length - 1], xS = last[0], far = xS < VW / 2 ? mR : mL, g1 = Math.max(140, CH.t - last[1]);
+      const split = [xS, last[1] + g1 * .3], preS = [xS, split[1] - g1 * .14], postS = [xS, split[1] + g1 * .14];
       trunk.push(preS, split);
-      const merge = [Wr.l + Wr.w * .72, DH.t + DH.h * .2], preM = [merge[0], merge[1] - 170], postM = [merge[0], merge[1] + 150];
+      // Merge beside the "Proje durumu" heading, in the right margin where the ribbon carries on down past the steps:
+      // the right sheet arrives straight down, the left one sweeps across the gap to meet it.
+      const merge = [mR, DH.t + 30], preM = [mR, merge[1] - 120], postM = [mR, merge[1] + 120];
       const prevT = trunk[trunk.length - 3];
-      const left = [preS, split, postS, [mL + (split[0] - mL) * .35, CH.t + CH.h * .3], [mL, CH.b + 40], [mL, F.cy], [mL + 70, F.b + 20], [Wr.l + Wr.w * .42, D.t + 40], preM, merge, postM];
-      const right = [preS, split, postS, [Wr.l + Wr.w * .58, CH.t + CH.h * .25], [Wr.r - 40, CH.b - 10], [mR, F.t + 40], [mR, F.cy], [mR - 60, F.b + 10], [Wr.l + Wr.w * .9, D.t + 50], preM, merge, postM];
+      const nearS = [preS, split, postS, [xS, CH.t + 40], [xS, F.cy], [xS, F.b]];
+      const farS = [preS, split, postS, [far, CH.t + 70], [far, F.cy], [far, F.b - 10]];
+      const left = (xS < VW / 2 ? nearS : farS).concat([preM, merge, postM]);
+      const right = (xS < VW / 2 ? farS : nearS).concat([preM, merge, postM]);
       const down = [merge, postM];
-      if (st) { const S = docRect(st); down.push([merge[0] + 30, (postM[1] + S.t) / 2 + 20], [(merge[0] + mR) / 2 + 30, S.t + 10], [mR, S.t + S.h * .7], [mR - 40, S.b + 90], [Wr.l + Wr.w * .76, S.b + 230]); }
-      else down.push([merge[0] + 70, DH.b + 50]);
-      if (yh && pubs) { const Y = docRect(yh), Pb = docRect(pubs); down.push([Wr.l + Wr.w * .55, Y.t - 40], [mL, Y.b + 10], [mL, Pb.cy], [mL + 60, Pb.b + 30], [Wr.l + Wr.w * .5, endY]); }
-      else down.push([merge[0], endY]);
+      let yb = postM[1];
+      if (st) { const S = docRect(st); down.push([mR, Math.max(S.t + 10, postM[1] + 60)], [mR, S.b]); yb = S.b; }
+      if (dis) { const Dd = docRect(dis); down.push([mR, Dd.b]); yb = Dd.b; }
+      if (yh && pubs) { const Y = docRect(yh), Pb = docRect(pubs);
+        down.push([Wr.l + Wr.w * .5, (yb + Y.t) / 2], [mL, Y.t + 20], [mL, Pb.cy], [mL, Pb.b - 20], [Wr.l + Wr.w * .5, endY]); }
+      else down.push([mR, endY]);
       // Junctions cross-fade: the trunk fades out over preS→split while each branch fades in over the same stretch
       // (identical curve there), and the branches fade out over merge→postM while the lower trunk fades in.
       const X1 = segLen(prevT, preS, split, postS), X2 = segLen(preM, merge, postM, down[2]);
