@@ -199,8 +199,10 @@ p { margin: 0; }
 .cr-head.cr-in { clip-path: polygon(0 0, 100% 0, 100% 115%, 0 115%); transform: none; }
 .cr-wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.77,0,.18,1); transition-delay: var(--cr-d, 0s); }
 .cr-wipe.cr-in { clip-path: inset(0 0 0 0); }
+.cr-rise { clip-path: inset(0 0 100% 0); transform: translateY(22px); transition: clip-path 1s cubic-bezier(.77,0,.18,1), transform 1s cubic-bezier(.22,.8,.2,1); transition-delay: var(--cr-d, 0s); }
+.cr-rise.cr-in { clip-path: inset(-10% -4% -10% -4%); transform: none; }
 .cr-done { clip-path: none !important; }
-@media (prefers-reduced-motion: reduce) { .cr-media, .cr-head, .cr-wipe { clip-path: none !important; transform: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .cr-media, .cr-head, .cr-wipe, .cr-rise { clip-path: none !important; transform: none !important; transition: none !important; } }
 .device { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 14px; overflow: hidden; background: #1c2124;
   box-shadow: 0 0 0 1px var(--line), 0 34px 70px -38px rgba(var(--ink-rgb), .55); }
 .device video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
@@ -1295,7 +1297,18 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
   sel('#projeler h2, #projeler .project-body h3, #biz-kimiz h2, #cerceve h2, #durum h2, #yayinlar h2', 'cr-head');
   sel('#projeler .section-head .mono, #projeler .meta, #biz-kimiz .about-copy > .mono, #cerceve .section-head .mono, #durum .section-head .mono, #yayinlar .section-head .mono', 'cr-wipe');
   sel('#cerceve .frame-row', 'cr-wipe', 5); sel('#durum .steps > li', 'cr-wipe', 5); sel('#yayinlar .pub', 'cr-wipe', 4);
-  const all = document.querySelectorAll('.cr-media, .cr-head, .cr-wipe');
+  // the texts beside the pictures: paragraphs rise out of a mask one after another, then the two fact columns
+  // (their small headings and each list line) follow in turn, and the picture captions last
+  document.querySelectorAll('#projeler .project-body, #biz-kimiz .about-copy').forEach(body => {
+    let k = 0;
+    body.querySelectorAll(':scope > p').forEach(el => { el.classList.add('cr-rise'); el.style.setProperty('--cr-d', (.18 + k++ * .12) + 's'); });
+    body.querySelectorAll('.facts > div').forEach((col, c) => {
+      col.querySelectorAll('h4, li').forEach((el, n) => { el.classList.add('cr-rise'); el.style.setProperty('--cr-d', (c * .15 + n * .1) + 's'); });
+    });
+  });
+  document.querySelectorAll('#biz-kimiz .principles > *').forEach((el, n) => { el.classList.add('cr-rise'); el.style.setProperty('--cr-d', (n % 6) * .1 + 's'); });
+  document.querySelectorAll('#projeler figcaption, #biz-kimiz figcaption').forEach(el => { el.classList.add('cr-rise'); el.style.setProperty('--cr-d', '.5s'); });
+  const all = document.querySelectorAll('.cr-media, .cr-head, .cr-wipe, .cr-rise');
   // once the reveal has finished, the clip is removed so shadows and focus rings are not cut off
   all.forEach(el => el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'clip-path' && el.classList.contains('cr-in')) el.classList.add('cr-done'); }));
   // A clipped element counts as invisible to the browser, so each one is triggered by its (unclipped) parent.
