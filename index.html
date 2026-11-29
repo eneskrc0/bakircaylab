@@ -187,6 +187,20 @@ p { margin: 0; }
 .project + .project { margin-top: clamp(80px, 10vw, 140px); }
 .project:nth-of-type(even) .project-visual { order: 2; }
 .project-visual { position: relative; margin: 0; max-width: 100%; display: grid; gap: 16px; min-width: 0; }
+/* ---------- Clip-path reveal: pictures open like a curtain from the bottom, headings slide up out of a mask,
+   and small labels, rows and cards are wiped in from the left, one after another, as they scroll into view.
+   The classes are added by script, so without script everything is simply visible. ---------- */
+.cr-media { clip-path: inset(100% 0 0 0 round 14px); transition: clip-path 1.25s cubic-bezier(.77,0,.18,1); }
+.cr-media > video, .cr-media > img, .cr-media > canvas, .cr-media > picture { transform: scale(1.18); transition: transform 1.8s cubic-bezier(.22,.8,.2,1); }
+.cr-media.cr-in { clip-path: inset(0 0 0 0 round 14px); }
+.cr-media.cr-in > video, .cr-media.cr-in > img, .cr-media.cr-in > canvas, .cr-media.cr-in > picture { transform: none; }
+.cr-head { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transform: translateY(.35em);
+  transition: clip-path 1.1s cubic-bezier(.77,0,.18,1), transform 1.1s cubic-bezier(.22,.8,.2,1); }
+.cr-head.cr-in { clip-path: polygon(0 0, 100% 0, 100% 115%, 0 115%); transform: none; }
+.cr-wipe { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.77,0,.18,1); transition-delay: var(--cr-d, 0s); }
+.cr-wipe.cr-in { clip-path: inset(0 0 0 0); }
+.cr-done { clip-path: none !important; }
+@media (prefers-reduced-motion: reduce) { .cr-media, .cr-head, .cr-wipe { clip-path: none !important; transform: none !important; transition: none !important; } }
 .device { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 14px; overflow: hidden; background: #1c2124;
   box-shadow: 0 0 0 1px var(--line), 0 34px 70px -38px rgba(var(--ink-rgb), .55); }
 .device video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s ease; }
@@ -1251,6 +1265,24 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
   btn.addEventListener('click', play);
   let played = false;
   new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting && !played && !matchMedia('(prefers-reduced-motion: reduce)').matches) { played = true; play(); } }); }, { threshold: .5 }).observe(v);
+})();
+
+/* ---------- Clip-path reveal (see the CSS above); each element plays once ---------- */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !CSS.supports('clip-path', 'inset(0 0 0 0 round 4px)')) return;
+  const sel = (q, cls, stagger) => document.querySelectorAll(q).forEach((el, i) => { el.classList.add(cls); if (stagger) el.style.setProperty('--cr-d', (i % stagger) * .09 + 's'); });
+  sel('#projeler .device, #biz-kimiz .about-media', 'cr-media');
+  sel('#projeler h2, #projeler .project-body h3, #biz-kimiz h2, #cerceve h2, #durum h2, #yayinlar h2', 'cr-head');
+  sel('#projeler .section-head .mono, #projeler .meta, #biz-kimiz .about-copy > .mono, #cerceve .section-head .mono, #durum .section-head .mono, #yayinlar .section-head .mono', 'cr-wipe');
+  sel('#cerceve .frame-row', 'cr-wipe', 5); sel('#durum .steps > li', 'cr-wipe', 5); sel('#yayinlar .pub', 'cr-wipe', 4);
+  const all = document.querySelectorAll('.cr-media, .cr-head, .cr-wipe');
+  // once the reveal has finished, the clip is removed so shadows and focus rings are not cut off
+  all.forEach(el => el.addEventListener('transitionend', e => { if (e.target === el && e.propertyName === 'clip-path' && el.classList.contains('cr-in')) el.classList.add('cr-done'); }));
+  // A clipped element counts as invisible to the browser, so each one is triggered by its (unclipped) parent.
+  const kids = new Map(); all.forEach(el => { const p = el.parentElement; if (!kids.has(p)) kids.set(p, []); kids.get(p).push(el); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { kids.get(e.target).forEach(el => el.classList.add('cr-in')); io.unobserve(e.target); } }),
+    { rootMargin: '0px 0px -12% 0px', threshold: 0 });
+  kids.forEach((_, p) => io.observe(p));
 })();
 
 /* ---------- Device concept videos play only while on screen ---------- */
