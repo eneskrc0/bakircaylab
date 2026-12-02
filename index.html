@@ -614,7 +614,7 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
       <article class="project" id="tukuruk" aria-labelledby="p1-h">
         <figure class="project-visual">
           <div class="device">
-            <video class="device-video" muted loop playsinline preload="none" poster="media/stress-card.webp" aria-label="Stres ölçümü için taşınabilir okuyucu konsepti">
+            <video class="device-video" muted loop playsinline preload="metadata" poster="media/stress-card.webp" aria-label="Stres ölçümü için taşınabilir okuyucu konsepti">
               <source src="media/bakir-background.mp4" type="video/mp4">
             </video>
             <span class="device-tag mono">Konsept tasarım</span>
@@ -648,7 +648,7 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
       <article class="project" id="inek-sutu" aria-labelledby="p2-h">
         <figure class="project-visual">
           <div class="device">
-            <video class="device-video" muted loop playsinline preload="none" poster="media/milk-card.webp" aria-label="Süt örneği için pipet biçimli cihaz konsepti">
+            <video class="device-video" muted loop playsinline preload="metadata" poster="media/milk-card.webp" aria-label="Süt örneği için pipet biçimli cihaz konsepti">
               <source src="media/milk-background.mp4" type="video/mp4">
             </video>
             <span class="device-tag mono">Konsept tasarım</span>
@@ -1319,14 +1319,27 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
 })();
 
 /* ---------- Device concept videos play only while on screen ---------- */
+// Kept deliberately simple and sturdy: the videos are checked against the screen on scroll (no reliance on the
+// browser's visibility observer, which can miss them while the reveal effect clips them), they also play when the
+// "reduce motion" setting is on (they are slow product loops), and if the phone blocks automatic playback (for
+// example in low-power mode) they start on the visitor's first tap.
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting && !reduce.matches) { if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); }
-    else v.pause();
-  }), { threshold: .35 });
-  document.querySelectorAll('.device-video').forEach(v => io.observe(v));
+  const vids = [...document.querySelectorAll('.device-video')];
+  if (!vids.length) return;
+  vids.forEach(v => { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('webkit-playsinline', ''); v.preload = 'metadata'; });
+  const onScreen = v => { const r = v.getBoundingClientRect(), h = innerHeight || document.documentElement.clientHeight;
+    return r.width > 0 && r.bottom > h * .1 && r.top < h * .9; };
+  const play = v => { if (!v.paused) return; v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+  let raf = 0;
+  const check = () => { raf = 0; vids.forEach(v => onScreen(v) ? play(v) : (v.paused || v.pause())); };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(check); };
+  addEventListener('scroll', kick, { passive: true });
+  addEventListener('resize', kick);
+  addEventListener('load', kick);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+  document.querySelectorAll('.device').forEach(d => d.addEventListener('transitionend', kick));
+  ['touchend', 'click', 'keydown'].forEach(t => addEventListener(t, check, { passive: true }));
+  setTimeout(kick, 300);
 })();
 
 /* ---------- Project sample visuals (2D canvas, schematic) ---------- */
