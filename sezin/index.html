@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>I love you Sezin</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{--pink:#ff4f9a;--mint:#5fe0b0;--ink:#f4eef2;--dim:#8d8590}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden}
+body{font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;justify-content:center}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{position:relative;width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;background:#000}
+#stage{position:relative;flex:1 1 auto;overflow:hidden;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#stats{position:absolute;left:14px;bottom:18px;display:flex;gap:26px;align-items:flex-end;pointer-events:none}
+#stats b{display:block;font-size:30px;line-height:1;font-weight:800;letter-spacing:-.5px}
+#stats b.s{font-size:19px}
+#stats small{display:block;margin-top:5px;font-size:9.5px;letter-spacing:1.5px;color:#a49aa2}
+#bar{position:absolute;left:10px;right:10px;bottom:6px;height:2px;background:#222}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff,var(--pink))}
+#clock{position:absolute;right:12px;bottom:12px;font-size:11px;color:#9a919a}
+#focus{position:absolute;left:0;right:0;top:30%;text-align:center;font-size:clamp(22px,7vw,34px);font-weight:700;color:#fff;
+ text-shadow:0 0 18px rgba(255,79,154,.9),0 0 40px rgba(255,79,154,.6);opacity:0;transition:opacity .6s;padding:0 18px;pointer-events:none}
+#card{position:absolute;right:12px;bottom:40px;max-width:62%;text-align:right;background:rgba(10,6,10,.72);border:1px solid #3a2232;
+ border-radius:10px;padding:8px 11px;opacity:0;transition:opacity .6s;pointer-events:none}
+#card b{display:block;font-size:15px}
+#card span{font-size:12px;color:#d9b9c9}
+</style>
+<div id="app">
+ <div id="stage">
+  <div id="focus"></div>
+  <div id="card"><b id="cardL"></b><span id="cardP"></span></div>
+  <div id="stats">
+   <div><b id="woven">0</b><small class="mono">PHRASES WOVEN</small></div>
+   <div><b class="s" id="langs">0</b><small class="mono">LANGUAGES</small></div>
+  </div>
+  <div id="clock" class="mono">00.00</div>
+  <div id="bar"><i id="barI"></i></div>
+ </div>
+
+<style>
+#head{flex:none;text-align:center;padding:14px 12px 12px;background:linear-gradient(#0b0509,#140810);border-top:1px solid #241520;border-bottom:1px solid #241520}
+#head h1{margin:0;font-size:clamp(18px,5.4vw,25px);line-height:1.15;font-weight:800;letter-spacing:-.3px}
+#head h1 em{font-style:normal;color:var(--pink)}
+#head p{margin:6px 0 0;font-size:12px;color:#9b8f98}
+</style>
+ <div id="head">
+  <h1><span id="total">22,186</span> ways to say <em>“i love you, Sezin”</em></h1>
+  <p class="mono">one rose · <span id="langs2">117</span> languages · for Sezin</p>
+ </div>
+
+<style>
+#term{flex:none;height:30%;max-height:230px;background:#07040a;display:flex;flex-direction:column}
+#tbar{display:flex;justify-content:space-between;padding:7px 10px;font-size:12px;border-bottom:1px solid #1d1420;color:#ddd}
+#tbar em{font-style:normal;color:var(--pink)}
+#run{color:var(--mint)}
+#log{flex:1;overflow:hidden;padding:6px 10px;font-size:12px;line-height:1.55;display:flex;flex-direction:column;justify-content:flex-end}
+#log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#log .l{color:#8f8791}#log .l b{color:#e8e1e6;font-weight:500;margin-right:8px}
+#log .st{color:var(--pink)}#log .st b{color:#cfc6cc;font-weight:400;margin-left:8px}
+#log .sz{color:#fff}#log .sz b{color:var(--pink);font-weight:600;margin-right:8px}
+</style>
+ <div id="term" class="mono">
+  <div id="tbar"><span><em>~/rose</em> $ npm run bloom</span><span id="run">● running</span></div>
+  <div id="log"></div>
+ </div>
+
+<style>
+#intro{position:absolute;inset:0;z-index:5;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s}
+#intro h2{margin:0;font-size:clamp(34px,11vw,56px);font-weight:800;letter-spacing:-1px;line-height:1.1;text-align:center;min-height:1.2em}
+#intro h2 .p{color:var(--pink);text-shadow:0 0 24px rgba(255,79,154,.7)}
+#intro h2 .c{display:inline-block;width:3px;height:.9em;background:#fff;margin-left:4px;vertical-align:-.08em;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+#intro p{margin:18px 0 0;font-size:12px;color:#6f6670;opacity:0;transition:opacity .8s}
+</style>
+ <div id="intro"><h2 id="type"></h2><p class="mono" id="sub">one rose · for Sezin</p></div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+// ---------- phrases ----------
+const LANGS = [
+["türkçe","Seni seviyorum"],["english","I love you"],["spanish","Te quiero"],["french","Je t'aime"],["german","Ich liebe dich"],
+["italian","Ti amo"],["portuguese","Eu te amo"],["dutch","Ik hou van jou"],["swedish","Jag älskar dig"],["norwegian","Jeg elsker deg"],
+["danish","Jeg elsker dig"],["finnish","Minä rakastan sinua"],["icelandic","Ég elska þig"],["polish","Kocham cię"],["czech","Miluji tě"],
+["slovak","Ľúbim ťa"],["hungarian","Szeretlek"],["romanian","Te iubesc"],["bulgarian","Обичам те"],["russian","Я тебя люблю"],
+["ukrainian","Я тебе кохаю"],["belarusian","Я цябе кахаю"],["serbian","Волим те"],["croatian","Volim te"],["bosnian","Volim te"],
+["slovenian","Ljubim te"],["macedonian","Те сакам"],["albanian","Të dua"],["greek","Σ' αγαπώ"],["lithuanian","Aš tave myliu"],
+["latvian","Es tevi mīlu"],["estonian","Ma armastan sind"],["irish","Is breá liom thú"],["scottish gaelic","Tha gaol agam ort"],["welsh","Rwy'n dy garu di"],
+["breton","Da garout a ran"],["basque","Maite zaitut"],["catalan","T'estimo"],["galician","Quérote"],["maltese","Inħobbok"],
+["luxembourgish","Ech hunn dech gär"],["esperanto","Mi amas vin"],["latin","Te amo"],["arabic","أحبك"],["hebrew","אני אוהב אותך"],
+["persian","دوستت دارم"],["urdu","میں تم سے محبت کرتا ہوں"],["kurdish (sorani)","خۆشمدەوێیت"],["kurdish (kurmanji)","Ez ji te hez dikim"],["pashto","زه تا سره مینه لرم"],
+["azerbaijani","Mən səni sevirəm"],["kazakh","Мен сені жақсы көремін"],["uzbek","Men seni sevaman"],["kyrgyz","Мен сени сүйөм"],["turkmen","Men seni söýýärin"],
+["tatar","Мин сине яратам"],["mongolian","Би чамд хайртай"],["georgian","მიყვარხარ"],["armenian","Ես քեզ սիրում եմ"],["hindi","मैं तुमसे प्यार करता हूँ"],
+["bengali","আমি তোমাকে ভালোবাসি"],["punjabi","ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ"],["gujarati","હું તને પ્રેમ કરું છું"],["marathi","मी तुझ्यावर प्रेम करतो"],["tamil","நான் உன்னை காதலிக்கிறேன்"],
+["telugu","నేను నిన్ను ప్రేమిస్తున్నాను"],["kannada","ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ"],["malayalam","ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു"],["sinhala","මම ඔයාට ආදරෙයි"],["nepali","म तिमीलाई माया गर्छु"],
+["assamese","মই তোমাক ভাল পাওঁ"],["odia","ମୁଁ ତୁମକୁ ଭଲ ପାଏ"],["chinese","我爱你"],["cantonese","我愛你"],["japanese","愛してる"],
+["korean","사랑해"],["vietnamese","Anh yêu em"],["thai","ฉันรักเธอ"],["lao","ຂ້ອຍຮັກເຈົ້າ"],["khmer","ខ្ញុំស្រលាញ់អ្នក"],
+["burmese","ချစ်တယ်"],["indonesian","Aku cinta kamu"],["malay","Saya cintakan awak"],["filipino","Mahal kita"],["cebuano","Gihigugma tika"],
+["javanese","Aku tresna marang kowe"],["sundanese","Abdi bogoh ka anjeun"],["hawaiian","Aloha au iā ʻoe"],["maori","Aroha ahau ki a koe"],["samoan","Ou te alofa ia te oe"],
+["tongan","ʻOfa atu"],["fijian","Au domoni iko"],["malagasy","Tiako ianao"],["swahili","Nakupenda"],["amharic","እወድሃለሁ"],
+["somali","Waan ku jeclahay"],["oromo","Sin jaalladha"],["yoruba","Mo nifẹ rẹ"],["igbo","A hụrụ m gị n'anya"],["hausa","Ina sonki"],
+["zulu","Ngiyakuthanda"],["xhosa","Ndiyakuthanda"],["shona","Ndinokuda"],["sesotho","Kea u rata"],["setswana","Ke a go rata"],
+["kinyarwanda","Ndagukunda"],["luganda","Nkwagala"],["chichewa","Ndimakukonda"],["lingala","Nalingi yo"],["afrikaans","Ek is lief vir jou"],
+["wolof","Dama la bëgg"],["haitian creole","Mwen renmen ou"],["quechua","Munakuyki"],["guarani","Rohayhu"],["yiddish","איך האָב דיך ליב"],
+["frisian","Ik hâld fan dy"],["corsican","Ti tengu caru"],["faroese","Eg elski teg"],["uyghur","مەن سىزنى ياخشى كۆرىمەن"],["tajik","Ман туро дӯст медорам"],
+["hmong","Kuv hlub koj"],["greenlandic","Asavakkit"],["cherokee","ᎬᎨᏳᎢ"],["sindhi","مان توسان پيار ڪريان ٿو"],["occitan","T'aimi"]
+];
+const NL = LANGS.length;
+const EXTRA = ["Sezin","I love you Sezin","Seni seviyorum Sezin","♥ Sezin","Sezin ♥","Sezin","seni seviyorum","Sezin"];
+const ATLAS = LANGS.map(l=>l[1]).concat(EXTRA);
+const SEZ0 = NL; // index of first Sezin entry
+
+// ---------- atlas texture ----------
+const CW=512, CH=40, CX=4, CY=Math.ceil(ATLAS.length/CX);
+const AH = 1<<Math.ceil(Math.log2(CY*CH));
+const cv=document.createElement('canvas'); cv.width=CW*CX; cv.height=AH;
+const g=cv.getContext('2d');
+g.fillStyle='#fff'; g.textBaseline='middle';
+const FONT='600 28px system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Tamil","Noto Sans Devanagari",sans-serif';
+g.font=FONT;
+const frac=[];
+ATLAS.forEach((s,i)=>{
+  const x=(i%CX)*CW, y=Math.floor(i/CX)*CH;
+  let w=g.measureText(s).width+8;
+  if(w>CW-4){ const k=(CW-4)/w; g.save(); g.translate(x+4,y+CH/2); g.scale(k,1); g.fillText(s,0,0); g.restore(); w=CW-4; }
+  else g.fillText(s,x+4,y+CH/2);
+  frac[i]=w/CW;
+});
+const tex=new THREE.CanvasTexture(cv);
+tex.generateMipmaps=true; tex.minFilter=THREE.LinearMipmapLinearFilter; tex.magFilter=THREE.LinearFilter;
+
+// ---------- build phrase instances ----------
+let seed=7; const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const items=[]; // {p:[x,y,z], d:[dx,dy,dz] unit, h, cell, col, a, delay, part}
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+function pickCell(sezChance){ return R()<sezChance ? SEZ0+Math.floor(R()*EXTRA.length) : Math.floor(R()*NL); }
+function add(p,d,h,col,a,delay,sez){
+  const cell=pickCell(sez||0);
+  items.push({p,d:d.clone().normalize(),h,cell,col,a,delay});
+}
+const mix=(a,b,t)=>a+(b-a)*t;
+const mixc=(c1,c2,t)=>[mix(c1[0],c2[0],t),mix(c1[1],c2[1],t),mix(c1[2],c2[2],t)];
+
+// petals
+const DEEP=[.72,.02,.28], MID=[1,.22,.55], PALE=[1,.55,.76];
+const K=9, petals=[];
+for(let k=0;k<K;k++){
+  const o=k/(K-1), n=4+Math.round(k*0.8);
+  const L=0.62+0.75*o, a0=mix(0.55,1.35,o), am=mix(-0.25,0.2,o), fl=mix(0,1.25,o*o);
+  const rb=0.05+0.07*o, y0=0.04*(1-o)-0.06*o;
+  // profile
+  const prof=[]; let r=rb,y=y0; const S=40;
+  for(let i=0;i<=S;i++){ const v=i/S; prof.push([r,y]); const s1=Math.min(1,v/0.6), s2=Math.max(0,(v-0.55)/0.45); const al=a0-(a0-am)*s1*s1*(3-2*s1)+fl*s2*s2; r+=Math.sin(al)*L/S; y+=Math.cos(al)*L/S; }
+  for(let i=0;i<n;i++) petals.push({k,o,n,prof,phi:i*2*Math.PI/n+k*0.93+R()*0.2,w:(2*Math.PI/n)*1.4,L});
+}
+function petalPt(P,u,v){
+  const S=P.prof.length-1, f=v*S, i=Math.min(S-1,Math.floor(f)), t=f-i;
+  let r=mix(P.prof[i][0],P.prof[i+1][0],t), y=mix(P.prof[i][1],P.prof[i+1][1],t);
+  const e=2*u-1;
+  r*= 1-0.16*e*e*v*(1-0.5*P.o);
+  r+= 0.05*Math.sin(u*Math.PI*3+P.k*2.1)*v*v*P.o;
+  y+= -0.10*e*e*v*v*P.o + 0.06*(1-e*e)*v*(1-P.o);
+  const th=P.phi+(u-0.5)*P.w*(0.55+0.45*Math.min(1,v*1.6));
+  return V(r*Math.cos(th),y,r*Math.sin(th)).multiplyScalar(1.3);
+}
+const PETAL_N=17400;
+const pw=petals.map(P=>P.L*P.L*P.w*(0.4+P.o));
+const pws=pw.reduce((a,b)=>a+b,0);
+petals.forEach((P,pi)=>{
+  const cnt=Math.round(PETAL_N*pw[pi]/pws);
+  for(let j=0;j<cnt;j++){
+    const u=R(), v=Math.pow(R(),0.8);
+    const p=petalPt(P,u,v);
+    let d;
+    if(R()<0.55){ d=petalPt(P,u,Math.min(1,v+0.02)).sub(petalPt(P,u,Math.max(0,v-0.02))); }
+    else { d=petalPt(P,Math.min(1,u+0.02),v).sub(petalPt(P,Math.max(0,u-0.02),v)); if(R()<.5)d.negate(); }
+    const s=Math.min(1,v*0.85+P.o*0.3);
+    let col = s<0.5? mixc(DEEP,MID,s*2) : mixc(MID,PALE,(s-0.5)*2);
+    if(R()<0.03) col=[1,.9,.95];
+    const h=0.017+0.012*P.o;
+    add(p,d,h,col,0.20+0.26*R()*(0.6+0.4*s),3.6+P.o*3.6+v*0.9+R()*1.1,0.06);
+  }
+});
+
+// stem
+const TEAL=[.30,.86,.64], TEAL2=[.20,.66,.52];
+const stemC=y=>V(0.12*Math.sin(y*0.7),y,0.05*Math.sin(y*1.3));
+const YB=-4.4;
+for(let j=0;j<1650;j++){
+  const y=mix(YB,-0.02,R()), a=R()*Math.PI*2, rad=0.085+0.012*Math.sin(a*3);
+  const c=stemC(y);
+  const p=c.clone().add(V(Math.cos(a)*rad,0,Math.sin(a)*rad));
+  const d=V(-Math.sin(a),0.22,Math.cos(a));
+  add(p,d,0.015,mixc(TEAL,TEAL2,R()),0.45+0.3*R(),0.3+((y-YB)/(-YB))*2.2+R()*0.5,0.02);
+}
+// calyx bulb
+for(let j=0;j<300;j++){
+  const a=R()*Math.PI*2, t=R(), y=-0.22+t*0.22, rad=0.10+0.09*Math.sin(t*Math.PI);
+  add(V(Math.cos(a)*rad,y,Math.sin(a)*rad),V(-Math.sin(a),0.1,Math.cos(a)),0.015,mixc(TEAL,TEAL2,R()),0.5,3.0+R()*0.8);
+}
+// sepals
+for(let s=0;s<5;s++){
+  const a=s*2*Math.PI/5+0.4;
+  for(let j=0;j<120;j++){
+    const t=R(), r=0.16+1.25*t, y=-0.12+0.32*t-0.75*t*t;
+    const off=(R()-0.5)*0.05*(1-t);
+    const ca=Math.cos(a+off), sa=Math.sin(a+off);
+    const r2=r+0.02, y2=-0.12+0.32*(t+.02)-0.75*(t+.02)*(t+.02);
+    const p=V(ca*r,y,sa*r), q=V(ca*r2,y2,sa*r2);
+    add(p,q.sub(p),0.014,mixc(TEAL,TEAL2,R()),0.55,3.1+t*0.9+R()*0.4);
+  }
+}
+// leaves
+function leaf(ya,side,beta,tilt,L,W,N,dl){
+  const base=stemC(ya);
+  const D=V(side*Math.cos(beta),Math.sin(beta),tilt).normalize();
+  const N0=V(0,0,1).sub(D.clone().multiplyScalar(D.z)).normalize();
+  const Sd=new THREE.Vector3().crossVectors(N0,D).normalize();
+  const pet=0.32, b0=base.clone().add(D.clone().multiplyScalar(pet));
+  const wf=s=>W*Math.pow(Math.sin(Math.PI*Math.pow(s,0.75)),1.1);
+  const P=(s,t)=>b0.clone().add(D.clone().multiplyScalar(s*L)).add(V(0,-0.3*s*s*L,0))
+    .add(Sd.clone().multiplyScalar(t*wf(s))).add(N0.clone().multiplyScalar(0.16*t*t*wf(s)));
+  // petiole
+  for(let j=0;j<80;j++){ const t=R(); add(base.clone().add(D.clone().multiplyScalar(t*pet)),D,0.014,TEAL,0.55,dl+R()*0.4); }
+  for(let j=0;j<N;j++){
+    const m=R(); let s,t,d;
+    if(m<0.32){ s=R(); t=R()<.5?-1:1; d=P(Math.min(1,s+.02),t).sub(P(Math.max(0,s-.02),t)); }
+    else if(m<0.42){ s=R(); t=(R()-.5)*0.06; d=P(Math.min(1,s+.02),t).sub(P(Math.max(0,s-.02),t)); }
+    else if(m<0.72){ const vi=Math.floor(R()*9), s0=0.08+vi*0.095, q=R(); const sg=R()<.5?-1:1;
+      s=s0+0.16*q; t=sg*q; d=P(s0+0.16*(q+.03),sg*(q+.03)).sub(P(s,t)); }
+    else { s=R(); t=(R()*2-1)*0.95; const sg=t<0?-1:1; d=P(s+0.012,t+sg*0.02).sub(P(s,t)); }
+    const lt=0.5+0.5*Math.abs(t);
+    add(P(s,t),d,0.016,mixc(TEAL2,TEAL,lt),0.4+0.3*R(),dl+0.3+s*1.6+R()*0.5);
+  }
+}
+leaf(-1.95, 1,0.28, 0.35,1.6,0.52,1000,1.6);
+leaf(-2.55,-1,0.20,-0.30,1.5,0.50,950,1.9);
+const TOTAL=items.length;
+const PH=20; // world height scale per cell aspect
+// ---------- geometry ----------
+const geo=new THREE.InstancedBufferGeometry();
+const base=new THREE.PlaneGeometry(1,1); base.translate(0.5,0,0);
+geo.index=base.index; geo.setAttribute('position',base.getAttribute('position'));
+const aT=new Float32Array(TOTAL*3), aS=new Float32Array(TOTAL*3), aD=new Float32Array(TOTAL*3), aC=new Float32Array(TOTAL*3), aI=new Float32Array(TOTAL*4), aU=new Float32Array(TOTAL*2);
+const arrive=new Float32Array(TOTAL);
+const FLY=1.8;
+items.forEach((it,i)=>{
+  aT.set([it.p.x,it.p.y,it.p.z],i*3);
+  const dir=V(R()-.5,R()-.5,R()-.5).normalize();
+  const st=it.p.clone().multiplyScalar(1.0).add(dir.multiplyScalar(2.5+3*R())); st.y-=1+R()*1.5;
+  aS.set([st.x,st.y,st.z],i*3);
+  const len=it.h*(CW/CH)*frac[it.cell];
+  aD.set([it.d.x*len,it.d.y*len,it.d.z*len],i*3);
+  aC.set(it.col,i*3);
+  aI.set([it.cell,it.h,it.delay,it.a],i*4);
+  aU.set([frac[it.cell],R()*6.28],i*2);
+  arrive[i]=it.delay+FLY*0.6;
+});
+arrive.sort();
+geo.setAttribute('aT',new THREE.InstancedBufferAttribute(aT,3));
+geo.setAttribute('aS',new THREE.InstancedBufferAttribute(aS,3));
+geo.setAttribute('aD',new THREE.InstancedBufferAttribute(aD,3));
+geo.setAttribute('aC',new THREE.InstancedBufferAttribute(aC,3));
+geo.setAttribute('aI',new THREE.InstancedBufferAttribute(aI,4));
+geo.setAttribute('aU',new THREE.InstancedBufferAttribute(aU,2));
+geo.instanceCount=TOTAL;
+
+const mat=new THREE.ShaderMaterial({
+  uniforms:{uT:{value:-10},uTex:{value:tex},uCX:{value:CX},uCY:{value:AH/CH},uGain:{value:1},uDpr:{value:1}},
+  transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,
+  vertexShader:`
+  attribute vec3 aT,aS,aD,aC; attribute vec4 aI; attribute vec2 aU;
+  uniform float uT,uCX,uCY;
+  varying vec2 vUv; varying vec3 vC; varying float vA;
+  void main(){
+    float p=clamp((uT-aI.z)/${FLY.toFixed(1)},0.,1.);
+    float e=1.-pow(1.-p,3.);
+    float ang=(1.-e)*2.4;
+    vec3 pos=mix(aS,aT,e);
+    float c=cos(ang),s=sin(ang);
+    pos.xz=vec2(c*pos.x-s*pos.z,s*pos.x+c*pos.z);
+    pos+= 0.004*vec3(sin(uT*1.3+aU.y),sin(uT*1.1+aU.y*1.7),cos(uT*1.2+aU.y));
+    vec4 mv=modelViewMatrix*vec4(pos,1.);
+    vec3 dv=(modelViewMatrix*vec4(aD,0.)).xyz;
+    float L3=length(aD);
+    vec2 a=dv.xy;
+    float L=length(a);
+    if(L<0.35*L3){ a = (L>1e-6? a/L : vec2(1.,0.))*0.35*L3; L=0.35*L3; }
+    if(a.x<0.){ mv.xy+=a; a=-a; }
+    vec2 sd=vec2(-a.y,a.x)/L;
+    mv.xy+= a*position.x + sd*aI.y*position.y;
+    gl_Position=projectionMatrix*mv;
+    float cell=aI.x, cx=mod(cell,uCX), cy=floor(cell/uCX);
+    vUv=vec2((cx+position.x*aU.x)/uCX, 1.-(cy+0.5-position.y)/uCY);
+    vC=aC;
+    float near=smoothstep(0.15,0.9,-mv.z);
+    vA=smoothstep(0.,0.3,p)*aI.w*near*(1.-0.5*(1.-e));
+  }`,
+  fragmentShader:`
+  uniform sampler2D uTex; uniform float uGain;
+  varying vec2 vUv; varying vec3 vC; varying float vA;
+  void main(){
+    float t=texture2D(uTex,vUv).a;
+    gl_FragColor=vec4(vC*t*vA*uGain,1.);
+  }`
+});
+const mesh=new THREE.Mesh(geo,mat); mesh.frustumCulled=false;
+
+// ---------- renderer ----------
+const stage=document.getElementById('stage');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x000000,1);
+stage.prepend(renderer.domElement);
+tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const scene=new THREE.Scene(); scene.add(mesh);
+const cam=new THREE.PerspectiveCamera(42,1,0.05,100);
+function resize(){ const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(stage); resize();
+
+// ---------- camera script ----------
+// [time, elev, dist, targetY, yawExtra]
+const BUILD=11.5, CYC=33;
+const KF=[[0,0.10,10.5,-1.6,0],[9,0.16,9,-1.5,0],[BUILD,0.22,8.4,-1.4,0],
+  [BUILD+4,1.05,2.6,0.35,0.3],[BUILD+7.5,0.80,1.55,0.45,0.6],
+  [BUILD+11,-0.32,4.0,-0.45,0.8],[BUILD+15,0.12,8.4,-1.4,1.0],[BUILD+21,0.15,8.2,-1.4,3.2],
+  [BUILD+24,0.22,6.2,-0.8,3.4],[BUILD+31,0.22,6.2,-0.8,3.8],[BUILD+CYC,0.22,8.4,-1.4,4.2]];
+const sm=t=>t*t*(3-2*t);
+function shot(t){
+  let loop=0, tl=t;
+  if(t>BUILD){ loop=Math.floor((t-BUILD)/CYC); tl=BUILD+((t-BUILD)%CYC); }
+  let i=0; while(i<KF.length-2 && tl>KF[i+1][0]) i++;
+  const A=KF[i],B=KF[i+1], f=sm(Math.min(1,Math.max(0,(tl-A[0])/(B[0]-A[0]))));
+  const o=[1,2,3,4].map(j=>mix(A[j],B[j],f));
+  return {elev:o[0],dist:o[1],ty:o[2],yaw:0.5+0.07*t+o[3]+loop*4.2};
+}
+const PHASES=[[BUILD,"bloom","unfurling "+PETAL_N.toLocaleString('en-US')+" petal words"],[BUILD+1.5,"petals open","outer + inner"],
+ [BUILD+3,"macro pass","depth focus on"],[BUILD+9,"underside","sepals + calyx"],[BUILD+13.5,"orbit","hero portrait"],[BUILD+22.5,"focus","languages up close"]];
+const FOCUS=[["türkçe","Seni seviyorum Sezin"],["english","I love you Sezin"],["français","Je t'aime Sezin"],["tamil","நான் உன்னை காதலிக்கிறேன் Sezin"],
+ ["日本語","愛してる Sezin"],["español","Te quiero Sezin"],["deutsch","Ich liebe dich Sezin"],["italiano","Ti amo Sezin"],["한국어","사랑해 Sezin"],["العربية","أحبك يا Sezin"]];
+
+// ---------- drag ----------
+let dYaw=0,dEl=0,drag=null;
+stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{ if(!drag)return; dYaw-= (e.clientX-drag[0])*0.008; dEl=Math.max(-0.8,Math.min(0.8,dEl+(e.clientY-drag[1])*0.005)); drag=[e.clientX,e.clientY]; });
+addEventListener('pointerup',()=>drag=null);
+
+// ---------- UI ----------
+const $=id=>document.getElementById(id);
+const logEl=$('log'), fmt=n=>n.toLocaleString('en-US');
+$('total').textContent=fmt(TOTAL); $('langs2').textContent=NL;
+function line(cls,a,b){ const d=document.createElement('div'); d.className=cls; const x=document.createElement('b'); x.textContent=a;
+  if(cls==='st'){ d.append('⏵ '+a); x.textContent=b; d.append(x);} else { d.append('+ '); d.append(x); d.append(b);} logEl.append(d); while(logEl.children.length>14) logEl.firstChild.remove(); }
+
+// ---------- intro ----------
+const typeEl=$('type'), intro=$('intro');
+const W1="I love you ", W2="Sezin";
+let t0=null;
+function typeIntro(){
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let i=0; const all=W1+W2;
+  const draw=()=>{ const a=all.slice(0,i); typeEl.innerHTML=''; typeEl.append(a.slice(0,W1.length));
+    if(a.length>W1.length){ const s=document.createElement('span'); s.className='p'; s.textContent=a.slice(W1.length); typeEl.append(s); }
+    const c=document.createElement('span'); c.className='c'; typeEl.append(c); };
+  const tick=()=>{ i++; draw(); if(i<all.length) setTimeout(tick, i===W1.length?380:95); else { $('sub').style.opacity=1; setTimeout(start,1500);} };
+  if(reduce){ i=all.length; draw(); setTimeout(start,1200);} else setTimeout(tick,500);
+}
+function start(){
+  intro.style.opacity=0; setTimeout(()=>intro.remove(),1100);
+  line('sz','english','I love you Sezin'); line('sz','türkçe','Seni seviyorum Sezin');
+  t0=performance.now();
+}
+const FIX=parseFloat(new URLSearchParams(location.search).get('t'));
+if(FIX>=0){ intro.remove(); t0=0; } else typeIntro();
+
+// ---------- loop ----------
+let logged=0, phaseI=-1, focusI=-1, focusBase=0, lastLoop=-1;
+const target=new THREE.Vector3();
+function frame(now){
+  requestAnimationFrame(frame);
+  const t = t0===null ? -1 : (FIX>=0 ? FIX : (now-t0)/1000);
+  mat.uniforms.uT.value = t0===null ? -10 : t;
+  const sh=shot(Math.max(0,t));
+  const el=Math.max(-1.2,Math.min(1.35,sh.elev+dEl)), yaw=sh.yaw+dYaw;
+  if(!drag){ dEl*=0.995; }
+  target.set(0,sh.ty,0);
+  cam.position.set(target.x+sh.dist*Math.cos(el)*Math.sin(yaw), target.y+sh.dist*Math.sin(el), target.z+sh.dist*Math.cos(el)*Math.cos(yaw));
+  cam.lookAt(target);
+  renderer.render(scene,cam);
+  if(t0===null) return;
+  // counters
+  let lo=0,hi=TOTAL; while(lo<hi){const m=(lo+hi)>>1; if(arrive[m]<=t) lo=m+1; else hi=m;}
+  $('woven').textContent=fmt(lo);
+  const nl=Math.min(NL,Math.floor(Math.max(0,t-0.3)/(9.5/NL))+1);
+  $('langs').textContent=Math.min(NL,nl);
+  while(logged<nl){ const L=LANGS[logged]; line('l',L[0],L[1]); logged++; }
+  const ss=Math.floor(t), cs=Math.floor((t%1)*100);
+  $('clock').textContent=String(Math.floor(ss/60)).padStart(2,'0')+'.'+String(ss%60).padStart(2,'0');
+  let prog = t<BUILD ? t/BUILD : ((t-BUILD)%CYC)/CYC;
+  $('barI').style.width=(prog*100).toFixed(1)+'%';
+  if(t>BUILD){
+    const loop=Math.floor((t-BUILD)/CYC), tl=BUILD+((t-BUILD)%CYC);
+    if(loop!==lastLoop){ lastLoop=loop; phaseI=-1; focusI=-1; }
+    let pi=-1; PHASES.forEach((p,i)=>{ if(tl>=p[0]) pi=i; });
+    if(pi>phaseI){ phaseI=pi; line('st',PHASES[pi][1],PHASES[pi][2]); }
+    const fs=BUILD+22.5, fe=BUILD+CYC-1.2;
+    if(tl>=fs && tl<fe){
+      const k=Math.floor((tl-fs)/2.6), idx=(k===0?0:(k+loop*3)%FOCUS.length);
+      if(k!==focusI){ focusI=k; const F=FOCUS[idx];
+        $('focus').textContent=F[1]; $('cardL').textContent=F[0]; $('cardP').textContent=F[1];
+        line('l',F[0],F[1]); }
+      $('focus').style.opacity=1; $('card').style.opacity=1; mat.uniforms.uGain.value=0.5;
+    } else { $('focus').style.opacity=0; $('card').style.opacity=0; mat.uniforms.uGain.value=0.55+0.45*Math.min(1,Math.max(0,(sh.dist-1.5)/4)); }
+  }
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
