@@ -83,14 +83,14 @@ body{font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:
  <div id="intro"><h2 id="type"></h2><p class="mono" id="sub">one rose · for Sezin</p></div>
 </div>
 
-<link rel="stylesheet" href="mektup.css">
+<link rel="stylesheet" href="mektup.css?v=2">
 <div id="mektup"><pre id="kod" aria-hidden="true"></pre><p id="siir">Bin yıl ömrüm olsaydı,
 Bin yıl seni severdim,
 Bin yıl benim olsaydın,
 Bir yıl daha isterdim.</p><div id="dugme" hidden><button type="button" data-k="tekrar">Yeniden oynat</button><button type="button" data-k="gul">Diğer gül</button></div></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
-<script type="module" src="mektup.js"></script>
-<script type="module">
+<script type="module" src="mektup.js?v=2"></script>
+<script type="text/plain" id="eskigul">
 import * as THREE from 'three';
 {
 // ---------- phrases ----------
@@ -434,5 +434,6 @@ function frame(now){
 requestAnimationFrame(frame);
 }
 </script>
+<script>window.__gulBasla=()=>{const s=document.createElement('script');s.type='module';s.textContent=document.getElementById('eskigul').textContent;document.body.append(s)}</script>
 </body>
 </html>
