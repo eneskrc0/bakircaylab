@@ -319,7 +319,11 @@ html[data-yol="sut"] .flow-hero, html[data-yol="marul"] .flow-hero, html[data-yo
 .mrl-n span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .mrl-n button:focus-visible { outline: 2px solid #afdde5; outline-offset: 1px; }
 .mrl-t { position: absolute; right: var(--gutter-r); bottom: 34px; font-size: 13px; color: #fff; background: rgba(3, 26, 28, .72); padding: 6px 12px; border-radius: 999px; }
 /* Waiting screen: the story starts only when everything is ready */
-html.bekliyor { overflow: hidden; }
+/* No scroll lock through overflow here: switching it on and off makes iPhone Safari forget that the 3D screen is sticky. The script blocks scrolling instead. */
+@supports (overflow: clip) { html { overflow-x: hidden; } body { overflow-x: clip; } }
+.bekle { touch-action: none; }
+/* Touch devices: the 3D screen is held by position fixed, like the header, and released at the end of its story */
+html.sabit .stage, html.sabit .mrl-s { position: fixed; top: 0; left: 0; right: 0; } html.sabit .stage.son, html.sabit .mrl-s.son { position: absolute; top: auto; bottom: 0; }
 .bekle { position: fixed; inset: 0; z-index: 60; display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px; background: #04282b; color: #fff; text-align: center; transition: opacity .6s; }
 .bekle[hidden] { display: none; } .bekle.bitti { opacity: 0; pointer-events: none; }
 .bekle img { height: 64px; filter: brightness(0) invert(1); } .bekle-y { margin: 6px 0 0; font: 450 clamp(24px, 3vw, 38px)/1.15 "Aspekta", var(--font-body); letter-spacing: -.02em; }
@@ -1488,6 +1492,14 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
   // the milk scene is 3D and heavy: its code starts only when milk is chosen
   let gl = false;
   const load3D = () => { if (gl) return; if (no3D() || milkFails > 1) { root.classList.add('no-gl'); return; } root.classList.remove('no-gl'); if (document.readyState === 'loading') { addEventListener('DOMContentLoaded', load3D, { once: true }); return; } gl = true; mark(true); document.getElementById('gl').addEventListener('webglcontextlost', e => { e.preventDefault(); if (gl && window.__glFrame) milkFail(); }); const c = document.createElement('script'); c.type = 'module'; c.onerror = milkFail; c.textContent = document.getElementById('gl-kod').textContent; document.body.append(c); };
+  // touch devices: hold the 3D screen with position fixed (iPhone Safari can lose sticky), let go at the end of the story
+  if (matchMedia('(hover: none), (pointer: coarse)').matches) root.classList.add('sabit');
+  const HOLD = [['sut', document.getElementById('story'), document.querySelector('.stage')], ['marul', document.getElementById('marul-hikaye'), document.querySelector('.mrl-s')]];
+  const hold = () => { if (root.classList.contains('sabit')) for (const [y, box, st] of HOLD) if (root.dataset.yol === y) st.classList.toggle('son', box.getBoundingClientRect().bottom <= st.offsetHeight); };
+  addEventListener('scroll', hold, { passive: true }); addEventListener('resize', hold);
+  // no scrolling while the waiting screen is up
+  const stop = e => { if (root.classList.contains('bekliyor') && (e.type !== 'keydown' || [' ', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'End', 'Home'].includes(e.key) && !e.target.closest('button')) && e.cancelable) e.preventDefault(); };
+  ['touchmove', 'wheel', 'keydown'].forEach(t => addEventListener(t, stop, { passive: false }));
   // waiting screen, shared by both stories
   const skip = document.querySelector('.bekle-g'); let skipT = 0;
   const bk = document.getElementById('bekle'), bar = bk.querySelector('.bekle-c i'), num = bk.querySelector('.bekle-n');
