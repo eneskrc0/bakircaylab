@@ -286,9 +286,9 @@ p { margin: 0; }
 html[data-yol="sut"] .story, html[data-yol="marul"] .mrl, html[data-yol="sut"] .gecis, html[data-yol="marul"] .gecis { display: block; }
 html[data-yol="sut"] .flow-hero, html[data-yol="marul"] .flow-hero, html[data-yol="sut"] .giris, html[data-yol="marul"] .giris, html[data-yol="sut"] .gecis [data-git="sut"], html[data-yol="marul"] .gecis [data-git="marul"] { display: none; }
 .giris { position: relative; display: flex; height: 100vh; height: 100svh; min-height: 560px; padding-top: var(--header-h); background: #061c1d; overflow: hidden; }
-.kapi { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; border: 0; padding: 0; background: #0b1416; color: #fff; text-align: left; cursor: pointer; font-family: "Aspekta", var(--font-body); transition: flex-grow .85s cubic-bezier(.7, 0, .15, 1); }
+.kapi { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; border: 0; padding: 0; background: #0b1416; color: #fff; text-align: left; cursor: pointer; font-family: "Aspekta", var(--font-body); }
 .kapi + .kapi { border-left: 1px solid rgba(255, 255, 255, .22); }
-.kapi-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.kapi-v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform: translateZ(0); backface-visibility: hidden; }
 .kapi::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(2, 18, 20, .94) 0, rgba(2, 18, 20, .7) 26%, rgba(2, 18, 20, .04) 58%); }
 .kapi-y { position: absolute; z-index: 2; left: clamp(16px, 3.4vw, 52px); right: 16px; bottom: clamp(24px, 5.4vh, 60px); }
 .kapi-ad { display: block; font-weight: 450; font-size: clamp(58px, 9.4vw, 150px); line-height: .92; letter-spacing: -.045em; }
@@ -296,9 +296,9 @@ html[data-yol="sut"] .flow-hero, html[data-yol="marul"] .flow-hero, html[data-yo
 .kapi-git { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #afdde5; color: #003135; font-size: 16px; font-weight: 550; white-space: nowrap; }
 .kapi-git i { font-style: normal; transition: transform .3s; }
 .kapi:focus-visible { outline: 3px solid #afdde5; outline-offset: -6px; }
-@media (hover: hover) { .giris:not(.sec) .kapi:hover { flex-grow: 1.3; } .kapi:hover .kapi-v { transform: scale(1.04); } .kapi:hover .kapi-git i { transform: translateX(4px); } }
-.giris.sec .kapi { flex-grow: .0001; border: 0; } .giris.sec .kapi.on { flex-grow: 1; } .giris.sec .kapi-y { visibility: hidden; }
-.kapi-marul .kapi-v { object-position: 46% 50%; }
+@media (hover: hover) { .kapi:hover .kapi-git i { transform: translateX(4px); } }
+/* The doors never change size: resizing a playing video makes it shake. Choosing one fades to the waiting screen. */
+.giris::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #04282b; opacity: 0; pointer-events: none; transition: opacity .32s; } .giris.sec::after { opacity: 1; }
 /* Lettuce story */
 .mrl { position: relative; height: 3000vh; background: #061c1d; color: #fff; outline: 0; }
 .mrl-s { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
@@ -342,7 +342,7 @@ html.bekliyor { overflow: hidden; }
   .mrl-t { bottom: auto; right: 12px; top: calc(var(--header-h) + 12px); }
 }
 @media (max-height: 560px) { .kapi-ad { font-size: 48px; } .kapi-ne { margin-top: 6px; } .kapi-git { margin-top: 10px; } }
-@media (prefers-reduced-motion: reduce) { .kapi, .kapi-v, .mrl-v, .mrl-y { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .mrl-y { transition: none !important; } }
 /* Milk story without 3D: a photo of the device takes its place */
 .no-gl .stage::before { content: ""; position: absolute; inset: 0 0 0 42%; background: url(media/milk-card.webp) 50% 50% / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
 @media (max-width: 760px) { .no-gl .stage::before { inset: var(--header-h) 0 44% 0; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); } }
@@ -593,7 +593,7 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
     <h2 class="gizli ft-tr">Bakırçay Lab, süt ve marul için sensör araştırmaları</h2>
     <button type="button" class="kapi kapi-sut" data-git="sut"><video class="kapi-v" muted loop playsinline autoplay preload="auto" poster="media/giris-sut.jpg?v=2" src="media/giris-sut.mp4?v=2" aria-hidden="true"></video>
       <span class="kapi-y"><span class="kapi-ad ft-tr">Süt</span><span class="kapi-ne ft-tr">Sütte ve bebek formüllerinde antibiyotik kalıntısını arıyoruz.</span><span class="kapi-git"><span class="ft-tr">Süte git</span><i aria-hidden="true">→</i></span></span></button>
-    <button type="button" class="kapi kapi-marul" data-git="marul"><video class="kapi-v" muted loop playsinline autoplay preload="auto" poster="media/marul-video.jpg" src="media/marul-video.mp4" aria-hidden="true"></video>
+    <button type="button" class="kapi kapi-marul" data-git="marul"><video class="kapi-v" muted loop playsinline autoplay preload="auto" poster="media/giris-marul.jpg?v=3" src="media/giris-marul.mp4?v=3" aria-hidden="true"></video>
       <span class="kapi-y"><span class="kapi-ad ft-tr">Marul</span><span class="kapi-ne ft-tr">Topraksız yetişen marulun kök çevresini izliyoruz.</span><span class="kapi-git"><span class="ft-tr">Marula git</span><i aria-hidden="true">→</i></span></span></button>
   </section>
   <section class="story" id="story" aria-label="Bir damladan ölçüme: sensörün çalışma fikri">
@@ -1546,7 +1546,7 @@ try { if (localStorage.getItem('bakircay-language') === 'en') document.documentE
   const pick = yol => { if (busy) return; const set = () => { busy = false; if (location.hash === '#' + yol) go(yol); else location.hash = yol; };
     const d = doors.find(k => k.dataset.git === yol);
     if (root.dataset.yol || still || Math.abs(giris.getBoundingClientRect().top) > innerHeight * .6) return set();
-    busy = true; scrollTo({ top: giris.offsetTop, behavior: 'smooth' }); giris.classList.add('sec'); d.classList.add('on'); setTimeout(set, 880); };
+    busy = true; scrollTo({ top: giris.offsetTop, behavior: 'smooth' }); giris.classList.add('sec'); d.classList.add('on'); setTimeout(set, 360); };
   document.querySelectorAll('[data-git]').forEach(b => b.addEventListener('click', () => pick(b.dataset.git)));
   addEventListener('hashchange', () => { const y = HASH[location.hash]; if (y) go(y); });
   // logo and "back to top" lead to the two doors again
