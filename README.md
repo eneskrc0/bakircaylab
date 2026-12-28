@@ -1,6 +1,6 @@
 # Bakircay Lab
 
-Bakircay Lab'ın biyosensör projelerini tanıtan site: saliva temelli stres takibi ve sütte antibiyotik kalıntılarının yerinde taranması.
+Bakırçay Lab projelerini tanıtan site. Sütte antibiyotik kalıntısı ve topraksız marulda kök çevresi için sensör araştırmaları.
 
 Canlı adres: https://bakircaylab.com
 
